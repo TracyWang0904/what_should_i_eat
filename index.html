@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Should I Eat?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🍽️ What Should I Eat?</h1>
+    </header>
+
+    <section class="context-bar">
+      <div class="context-pill" id="locationPill">
+        <span class="pill-icon">📍</span>
+        <span id="locationText">Detecting location…</span>
+        <button id="changeLocationBtn" class="link-btn">change</button>
+      </div>
+
+      <div class="context-pill" id="weatherPill">
+        <span class="pill-icon" id="weatherIcon">🌤️</span>
+        <span id="weatherText">Checking weather…</span>
+      </div>
+
+      <div class="context-pill meal-tabs" id="mealTabs">
+        <button class="meal-tab" data-meal="breakfast">Breakfast</button>
+        <button class="meal-tab" data-meal="lunch">Lunch</button>
+        <button class="meal-tab" data-meal="dinner">Dinner</button>
+        <button class="meal-tab" data-meal="snack">Snack</button>
+      </div>
+    </section>
+
+    <div id="locationSearchBox" class="location-search-box hidden">
+      <input type="text" id="locationInput" placeholder="Enter a city, e.g. Austin, TX">
+      <button id="locationSearchBtn">Search</button>
+      <div id="locationResults" class="location-results"></div>
+    </div>
+
+    <div class="actions-row">
+      <button id="reRollBtn" class="primary-btn">🎲 Give me 3 choices</button>
+      <span id="statusMsg" class="status-msg"></span>
+    </div>
+
+    <main id="choices" class="choices-grid"></main>
+
+    <section class="taste-panel">
+      <div class="taste-panel-header">
+        <h2>Your taste, so far</h2>
+        <button id="resetTasteBtn" class="link-btn">reset</button>
+      </div>
+      <p class="taste-hint" id="tasteHint">Pick a few meals and we'll start noticing patterns.</p>
+      <div id="tasteChips" class="chips"></div>
+
+      <h3 class="recent-heading">Recent picks</h3>
+      <ul id="recentList" class="recent-list"></ul>
+    </section>
+
+    <footer class="app-footer">
+      Weather &amp; location are live (Open-Meteo). When a nearby match is found, restaurant name/rating/reviews are real data via Google Maps (Places API) — look for the "real spot nearby" tag and Google Maps link. Otherwise, simulated sample data is shown and labeled as such.
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="places.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
